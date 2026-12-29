@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quadriviumpress.com/atomicPhysicsForEveryone/sitemap.xml
+Sitemap: https://quadriviumpress.com/beginningStatistics/sitemap.xml
+Sitemap: https://quadriviumpress.com/dynamicsTextbook/sitemap.xml
+Sitemap: https://quadriviumpress.com/energyAndHumanAmbitions/sitemap.xml
+Sitemap: https://quadriviumpress.com/generalChemistry/sitemap.xml
+Sitemap: https://quadriviumpress.com/generalOrganicBiologicalChemistry/sitemap.xml
+Sitemap: https://quadriviumpress.com/introductoryChemistry/sitemap.xml
+Sitemap: https://quadriviumpress.com/modernClassicalMechanics/sitemap.xml
+Sitemap: https://quadriviumpress.com/modernPhysics/sitemap.xml
+Sitemap: https://quadriviumpress.com/modernPhysicsLab/sitemap.xml
+Sitemap: https://quadriviumpress.com/musicTheory/sitemap.xml
+Sitemap: https://quadriviumpress.com/opiniatedMystmdBookTemplate/sitemap.xml
+Sitemap: https://quadriviumpress.com/opticsTextbook/sitemap.xml
+Sitemap: https://quadriviumpress.com/physicsOfMusic/sitemap.xml
+Sitemap: https://quadriviumpress.com/physicsOfWaves/sitemap.xml
+Sitemap: https://quadriviumpress.com/principlesOfMechanics/sitemap.xml
+Sitemap: https://quadriviumpress.com/quantumComputingForTheQuantumCurious/sitemap.xml
+Sitemap: https://quadriviumpress.com/quantumMechanics/sitemap.xml
+Sitemap: https://quadriviumpress.com/thermodynamics/sitemap.xml
+Sitemap: https://quadriviumpress.com/understandingMusicTheory/sitemap.xml
+Sitemap: https://quadriviumpress.com/universityPhysicsIClassicalMechanics/sitemap.xml
+Sitemap: https://quadriviumpress.com/variationalPrinciples/sitemap.xml
