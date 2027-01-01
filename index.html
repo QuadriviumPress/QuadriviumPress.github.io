@@ -8,6 +8,41 @@
   <link rel="canonical" href="https://quadriviumpress.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0c3d44">
+  <script>
+    // Apply the saved theme before the first paint.
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const themeKey = "quadriviumpress.home.theme";
+    let preference;
+    try {
+      preference = localStorage.getItem(themeKey);
+    } catch { /* Storage may be blocked. */ }
+
+    function applyTheme() {
+      const dark = preference ? preference === "dark" : systemDark.matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#081416" : "#0c3d44";
+      const toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        toggle.setAttribute("aria-checked", String(dark));
+        toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      }
+    }
+
+    applyTheme();
+    systemDark.addEventListener("change", applyTheme);
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("theme-toggle");
+      applyTheme();
+      toggle.hidden = false;
+      toggle.addEventListener("click", () => {
+        preference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        try {
+          localStorage.setItem(themeKey, preference);
+        } catch { /* Keep the choice for this visit. */ }
+      });
+    });
+  </script>
   <meta property="og:title" content="Quadrivium Press">
   <meta property="og:description" content="Open textbooks in mathematics, physics, astronomy, chemistry, and music. Free to read, search, and assign.">
   <meta property="og:image" content="https://quadriviumpress.com/hero.jpg">
@@ -21,11 +56,25 @@
     :root {
       --ink: #10181c;
       --paper: #eef3f4;
-      --mist: #c9d5d8;
+      --intro: #3d4c50;
+      --muted: #5a6a6e;
       --brand: #0c3d44;
+      --accent: var(--brand);
+      --panel: var(--brand);
       --brass: #b08a4a;
       --hero: #f3f6f5;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #eef3f4;
+      --paper: #101e21;
+      --intro: #c9d5d8;
+      --muted: #acbfc3;
+      --accent: #94d7d3;
+      --panel: #081416;
+      --brass: #e5bc76;
     }
 
     * { box-sizing: border-box; }
@@ -55,6 +104,41 @@
     }
     .skip:focus { top: 1rem; }
 
+    #theme-toggle {
+      position: absolute;
+      z-index: 2;
+      top: 1.25rem;
+      right: max(1.25rem, (100% - 72rem) / 2);
+      padding: 3px;
+      border: 1px solid var(--muted);
+      border-radius: 2rem;
+      background: var(--paper);
+      color: var(--accent);
+      cursor: pointer;
+      line-height: 0;
+    }
+    #theme-toggle:hover { border-color: var(--accent); }
+    #theme-toggle:focus-visible {
+      outline: 3px solid white;
+      box-shadow: 0 0 0 6px var(--brand);
+    }
+    #theme-toggle svg {
+      width: 36px;
+      height: 36px;
+      padding: 8px;
+      border-radius: 50%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #theme-toggle[aria-checked="false"] .sun,
+    #theme-toggle[aria-checked="true"] .moon {
+      background: var(--accent);
+      color: var(--paper);
+    }
+
     .hero {
       position: relative;
       min-height: 100svh;
@@ -75,6 +159,8 @@
       animation: settle 2.2s var(--ease) forwards;
     }
 
+    [data-theme="dark"] .hero img { filter: brightness(0.6); }
+
     .hero::after {
       content: "";
       position: absolute;
@@ -90,7 +176,7 @@
       z-index: 1;
       width: min(72rem, calc(100% - 2.5rem));
       margin: 0 auto;
-      padding: 0 0 4.5rem;
+      padding: 5.5rem 0 4.5rem;
     }
 
     .mark {
@@ -192,13 +278,13 @@
       font-size: clamp(2.1rem, 5vw, 3.4rem);
       letter-spacing: -0.03em;
       line-height: 1.05;
-      color: var(--brand);
+      color: var(--accent);
     }
 
     .catalog .one-line {
       margin: 0.65rem 0 0;
       max-width: 32rem;
-      color: #3d4c50;
+      color: var(--intro);
     }
 
     .group {
@@ -211,7 +297,7 @@
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--brand);
+      color: var(--accent);
     }
 
     .books {
@@ -227,7 +313,7 @@
       align-items: baseline;
       padding: 1.05rem 0;
       text-decoration: none;
-      background-image: linear-gradient(var(--brand), var(--brand));
+      background-image: linear-gradient(var(--accent), var(--accent));
       background-repeat: no-repeat;
       background-size: 0 2px;
       background-position: left bottom;
@@ -248,18 +334,18 @@
     }
 
     .blurb {
-      color: #5a6a6e;
+      color: var(--muted);
       font-size: 0.95rem;
     }
 
     .books a:hover .title,
     .books a:focus-visible .title {
-      color: var(--brand);
+      color: var(--accent);
     }
 
     .about-wrap {
-      background: var(--brand);
-      color: var(--paper);
+      background: var(--panel);
+      color: var(--hero);
       margin-top: 2rem;
     }
 
@@ -267,7 +353,7 @@
       padding: 4.5rem 0 4.75rem;
     }
 
-    .about h2 { color: var(--paper); }
+    .about h2 { color: inherit; }
 
     .about p {
       margin: 1rem 0 0;
@@ -279,7 +365,6 @@
 
     footer {
       padding: 1.5rem 0 2rem;
-      background: var(--brand);
       color: rgba(238, 243, 244, 0.7);
       font-size: 0.9rem;
     }
@@ -291,7 +376,7 @@
     }
 
     footer a {
-      color: var(--paper);
+      color: var(--hero);
       text-decoration: none;
     }
     footer a:hover,
@@ -345,6 +430,15 @@
   <a class="skip" href="#catalog">Skip to catalog</a>
 
   <header class="hero">
+    <button id="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+      </svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+      </svg>
+    </button>
     <img src="hero.jpg" alt="An open physics textbook on a slate desk, with a brass compass beside the pages." width="1536" height="1024" fetchpriority="high">
     <div class="hero-copy">
       <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
